@@ -1,0 +1,5 @@
+rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
+1,Broad data center allow,allow,inside,any,datacenter,10.0.0.0/8,any,any,any,true,true,Broad legacy interzone policy,90211,2026-04-25,network-team,2022-01-10
+10,Shadowed payroll HTTPS,allow,inside,192.168.1.0/24,datacenter,10.0.1.5,HTTPS,tcp,443,true,true,Specific rule covered by rule 1,42,2026-04-18,payroll,2025-07-01
+11,Shadowed SSH admin,allow,inside,192.168.50.0/24,datacenter,10.0.2.8,SSH,tcp,22,true,false,Admin path covered by broad allow,17,2026-04-10,infra,2025-08-15
+12,Specific deny below broad allow,deny,inside,192.168.77.10,datacenter,10.0.9.9,HTTPS,tcp,443,true,true,Deny may never trigger due to rule 1,3,2026-02-01,security,2025-09-20

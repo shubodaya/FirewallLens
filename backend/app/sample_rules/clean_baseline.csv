@@ -1,0 +1,5 @@
+rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
+200,User web to CRM,allow,user,10.10.20.0/24,app,10.30.10.15,HTTPS,tcp,443,true,true,CRM access approved CHG-1042 owner crm-team review 2026-10-01,43211,2026-04-27,crm-team,2026-01-15
+201,App API to database,allow,app,10.30.10.15,db,10.40.1.10,PostgreSQL,tcp,5432,true,true,Application database path approved CHG-1043 owner app-team review 2026-10-01,12550,2026-04-25,app-team,2026-01-16
+202,Monitoring to servers,allow,mgmt,10.99.5.0/24,server,10.20.0.0/24,HTTPS,tcp,443,true,true,Monitoring collector access approved CHG-1044,8890,2026-04-26,platform,2026-01-20
+203,Deny user to database,deny,user,10.10.20.0/24,db,10.40.1.0/24,any,any,any,true,true,Default deny user direct database access,342,2026-04-27,security,2026-01-20

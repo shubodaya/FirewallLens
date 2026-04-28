@@ -1,0 +1,6 @@
+rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
+100,Internet SSH to jump host,allow,wan,0.0.0.0/0,dmz,10.50.1.10,SSH,tcp,22,true,false,Temporary vendor SSH access,79,2026-04-01,infra,2026-02-05
+101,Internet RDP to server,allow,wan,any,inside,10.60.3.25,RDP,tcp,3389,true,false,Emergency remote desktop,12,2026-03-21,windows-team,2026-01-10
+102,Public SMB exposure,allow,wan,any,inside,10.60.4.20,SMB,tcp,445,true,true,Legacy file drop,5,2026-02-12,file-services,2025-11-11
+103,Database from vendor,allow,wan,203.0.113.0/24,inside,10.70.1.15,PostgreSQL,tcp,5432,true,true,Vendor reporting integration,220,2026-04-22,data-team,2025-12-04
+104,Firewall web admin broad,allow,wan,any,mgmt,10.90.0.1,HTTPS,tcp,8443,true,false,Firewall admin UI,8,2026-04-03,network-team,2025-10-10

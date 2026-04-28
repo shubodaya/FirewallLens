@@ -1,0 +1,5 @@
+rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
+1,Emergency temporary allow,allow,any,any,any,any,any,any,any,true,false,,1245,2026-03-01,netops,2025-12-12
+2,,allow,wan,0.0.0.0/0,dmz,10.10.5.20,HTTPS,tcp,443,true,false,,42,2026-01-15,app-team,2025-12-20
+3,Legacy FTP exception,allow,wan,any,dmz,10.10.8.10,FTP,tcp,21,true,true,Legacy partner transfer,0,2025-01-15,netops,2024-01-01
+4,Retired vendor path,allow,vpn,10.40.0.0/16,inside,10.20.1.15,HTTPS,tcp,443,false,false,Disabled after migration,0,2024-12-01,netops,2023-08-01

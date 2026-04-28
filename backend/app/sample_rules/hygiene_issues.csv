@@ -1,0 +1,4 @@
+rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
+300,,allow,user,10.11.0.0/16,app,10.31.5.20,HTTPS,tcp,443,true,false,,0,2025-05-01,unknown,2024-03-10
+301,Disabled partner path,allow,vpn,10.200.10.0/24,dmz,10.52.1.8,HTTPS,tcp,443,false,false,Partner path disabled pending removal,0,2024-11-15,netops,2023-06-12
+302,Missing description,allow,mgmt,10.99.8.0/24,server,10.21.2.15,SSH,tcp,22,true,true,,18,2026-04-01,infra,2025-12-01

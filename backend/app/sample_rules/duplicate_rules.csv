@@ -1,0 +1,5 @@
+rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
+10,App web allow,allow,app,10.1.10.0/24,dmz,10.2.20.10,HTTPS,tcp,443,true,true,Approved application web path,1053,2026-04-20,secops,2026-01-02
+11,Duplicate app web allow,allow,app,10.1.10.0/24,dmz,10.2.20.10,HTTPS,tcp,443,true,true,Duplicate of rule 10,998,2026-04-18,secops,2026-01-03
+12,Conflicting app web deny,deny,app,10.1.10.0/24,dmz,10.2.20.10,HTTPS,tcp,443,true,true,Old deny retained below allow,0,2025-09-10,secops,2025-03-01
+13,Specific API allow,allow,app,10.1.11.0/24,dmz,10.2.21.15,HTTPS,tcp,443,true,true,Least privilege API path,205,2026-04-10,app-owner,2026-02-01
