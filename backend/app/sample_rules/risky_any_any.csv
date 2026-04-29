@@ -1,5 +1,11 @@
 rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
-1,Emergency temporary allow,allow,any,any,any,any,any,any,any,true,false,,1245,2026-03-01,netops,2025-12-12
-2,,allow,wan,0.0.0.0/0,dmz,10.10.5.20,HTTPS,tcp,443,true,false,,42,2026-01-15,app-team,2025-12-20
-3,Legacy FTP exception,allow,wan,any,dmz,10.10.8.10,FTP,tcp,21,true,true,Legacy partner transfer,0,2025-01-15,netops,2024-01-01
-4,Retired vendor path,allow,vpn,10.40.0.0/16,inside,10.20.1.15,HTTPS,tcp,443,false,false,Disabled after migration,0,2024-12-01,netops,2023-08-01
+RISK-001,Emergency global permit,allow,untrust,any,any,any,any,any,any,true,false,Emergency breakglass rule without scope,18422,2026-04-20,netops,2026-04-18
+RISK-002,Legacy migration permit,allow,untrust,0.0.0.0/0,any,any,any,any,any,true,false,Migration shortcut left enabled,951,2026-04-12,netops,2026-03-01
+RISK-003,Partner inbound all ports,allow,internet,0.0.0.0/0,inside,10.44.0.0/15,any,any,any,true,false,Partner testing broad inbound access,305,2026-04-10,vendor-access,2026-02-15
+RISK-004,Public admin HTTPS,allow,wan,any,mgmt,10.90.0.10,HTTPS,tcp,443,true,false,Firewall manager exposed from internet,77,2026-04-23,network-team,2026-02-22
+RISK-005,Internet to internal RDP,allow,wan,0.0.0.0/0,server,10.25.8.20,RDP,tcp,3389,true,false,Temporary support RDP,41,2026-04-01,windows-team,2026-01-18
+RISK-006,Open outbound any,allow,inside,10.0.0.0/8,internet,any,any,any,any,true,true,Legacy outbound blanket access,225000,2026-04-27,network-team,2024-07-01
+RISK-007,Guest unrestricted egress,allow,guest,172.31.0.0/12,any,any,any,any,any,true,false,Guest network unrestricted egress,12122,2026-04-16,helpdesk,2025-09-10
+RISK-008,Broad DMZ HTTPS,allow,internet,0.0.0.0/0,dmz,10.10.10.0/24,HTTPS,tcp,443,true,true,Public web tier exposure,8920,2026-04-28,web-team,2026-01-05
+RISK-009,Internet database test,allow,wan,any,db,10.70.3.15,MySQL,tcp,3306,true,false,Database test access from internet,14,2026-04-22,data-team,2026-04-01
+RISK-010,Cleanup deny private to mgmt,deny,inside,10.20.0.0/16,mgmt,10.90.0.0/24,any,any,any,true,true,Explicit deny after broad permits,322,2026-04-24,security,2026-01-12

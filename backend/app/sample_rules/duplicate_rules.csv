@@ -1,5 +1,11 @@
 rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
-10,App web allow,allow,app,10.1.10.0/24,dmz,10.2.20.10,HTTPS,tcp,443,true,true,Approved application web path,1053,2026-04-20,secops,2026-01-02
-11,Duplicate app web allow,allow,app,10.1.10.0/24,dmz,10.2.20.10,HTTPS,tcp,443,true,true,Duplicate of rule 10,998,2026-04-18,secops,2026-01-03
-12,Conflicting app web deny,deny,app,10.1.10.0/24,dmz,10.2.20.10,HTTPS,tcp,443,true,true,Old deny retained below allow,0,2025-09-10,secops,2025-03-01
-13,Specific API allow,allow,app,10.1.11.0/24,dmz,10.2.21.15,HTTPS,tcp,443,true,true,Least privilege API path,205,2026-04-10,app-owner,2026-02-01
+DUP-100,CRM web allow,allow,app,10.1.10.0/24,dmz,10.2.20.10,HTTPS,tcp,443,true,true,Approved CRM frontend path,1053,2026-04-20,secops,2026-01-02
+DUP-101,CRM web duplicate one,allow,app,10.1.10.0/24,dmz,10.2.20.10,HTTPS,tcp,443,true,true,Duplicate of CRM web allow,998,2026-04-18,secops,2026-01-03
+DUP-102,CRM web duplicate two,allow,app,10.1.10.0/24,dmz,10.2.20.10,HTTPS,tcp,443,true,true,Second duplicate retained after migration,877,2026-04-17,secops,2026-01-04
+DUP-103,CRM web deny conflict,deny,app,10.1.10.0/24,dmz,10.2.20.10,HTTPS,tcp,443,true,true,Old deny retained below allow,42,2026-04-15,secops,2025-03-01
+DUP-104,Partner API allow,allow,partner,198.51.100.24,dmz,10.2.21.15,HTTPS,tcp,443,true,true,Partner API approved access,205,2026-04-10,api-team,2026-02-01
+DUP-105,Partner API deny conflict,deny,partner,198.51.100.24,dmz,10.2.21.15,HTTPS,tcp,443,true,true,Conflicting deny from previous change,12,2026-03-30,api-team,2025-11-20
+DUP-106,DNS resolver allow,allow,user,10.10.0.0/16,shared,10.5.5.53,DNS,udp,53,true,true,User DNS resolver path,54321,2026-04-28,network-team,2026-01-08
+DUP-107,DNS resolver duplicate,allow,user,10.10.0.0/16,shared,10.5.5.53,DNS,udp,53,true,true,Duplicate DNS rule from import,53890,2026-04-28,network-team,2026-01-09
+DUP-108,Broad outbound HTTPS,allow,user,10.10.0.0/16,internet,any,HTTPS,tcp,443,true,true,Legacy broad outbound HTTPS,8111,2026-04-25,network-team,2024-10-01
+DUP-109,Broad outbound HTTPS deny,deny,user,10.10.0.0/16,internet,any,HTTPS,tcp,443,true,true,Conflicting broad outbound deny,45,2026-04-20,security,2025-02-14

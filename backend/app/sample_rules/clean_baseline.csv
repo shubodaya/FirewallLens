@@ -1,5 +1,11 @@
 rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
-200,User web to CRM,allow,user,10.10.20.0/24,app,10.30.10.15,HTTPS,tcp,443,true,true,CRM access approved CHG-1042 owner crm-team review 2026-10-01,43211,2026-04-27,crm-team,2026-01-15
-201,App API to database,allow,app,10.30.10.15,db,10.40.1.10,PostgreSQL,tcp,5432,true,true,Application database path approved CHG-1043 owner app-team review 2026-10-01,12550,2026-04-25,app-team,2026-01-16
-202,Monitoring to servers,allow,mgmt,10.99.5.0/24,server,10.20.0.0/24,HTTPS,tcp,443,true,true,Monitoring collector access approved CHG-1044,8890,2026-04-26,platform,2026-01-20
-203,Deny user to database,deny,user,10.10.20.0/24,db,10.40.1.0/24,any,any,any,true,true,Default deny user direct database access,342,2026-04-27,security,2026-01-20
+CLEAN-001,User CRM HTTPS,allow,user,10.10.20.0/24,app,10.30.10.15,HTTPS,tcp,443,true,true,CRM access approved CHG-1042 owner crm-team review 2026-10-01,43211,2026-04-27,crm-team,2026-01-15
+CLEAN-002,CRM app to database,allow,app,10.30.10.15,db,10.40.1.10,PostgreSQL,tcp,5432,true,true,Application database path approved CHG-1043 owner app-team review 2026-10-01,12550,2026-04-25,app-team,2026-01-16
+CLEAN-003,Payroll API HTTPS,allow,app,10.30.20.0/28,api,10.35.2.20,HTTPS,tcp,443,true,true,Payroll API access approved CHG-1044 owner payroll review 2026-10-01,8812,2026-04-26,payroll,2026-01-20
+CLEAN-004,Monitoring HTTPS,allow,mgmt,10.99.5.0/24,server,10.20.0.0/24,HTTPS,tcp,443,true,true,Monitoring collector access approved CHG-1045,8890,2026-04-26,platform,2026-01-20
+CLEAN-005,Backup catalog HTTPS,allow,backup,10.88.1.10,server,10.20.10.25,HTTPS,tcp,443,true,true,Backup catalog access approved CHG-1046,7012,2026-04-27,backup-team,2026-01-22
+CLEAN-006,Server syslog TLS,allow,server,10.20.0.0/24,siem,10.99.80.10,SyslogTLS,tcp,6514,true,true,Server logs to SIEM approved CHG-1047,99212,2026-04-28,soc,2026-01-23
+CLEAN-007,Jumpbox SSH admin,allow,mgmt,10.99.10.20,server,10.20.12.30,SSH,tcp,22,true,true,Admin SSH restricted to hardened jumpbox CHG-1048,1104,2026-04-28,infra,2026-01-24
+CLEAN-008,Branch app HTTPS,allow,branch,10.12.50.0/24,app,10.30.30.20,HTTPS,tcp,443,true,true,Branch access to claims app CHG-1049,12044,2026-04-27,branch-it,2026-01-25
+CLEAN-009,Deny user direct database,deny,user,10.10.20.0/24,db,10.40.1.0/24,any,any,any,true,true,Default deny user direct database access CHG-1050,342,2026-04-27,security,2026-01-20
+CLEAN-010,API to cache Redis,allow,app,10.30.20.10,cache,10.40.8.10,Redis,tcp,6379,true,true,Application cache path approved CHG-1051,5142,2026-04-26,app-team,2026-01-26

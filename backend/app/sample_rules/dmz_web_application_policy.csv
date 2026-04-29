@@ -1,0 +1,13 @@
+rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
+DMZ-001,Internet HTTP to WAF,allow,internet,0.0.0.0/0,dmz,10.10.10.10,HTTP,tcp,80,true,true,Public web redirect to HTTPS,982231,2026-04-28,web-team,2026-01-05
+DMZ-002,Internet HTTPS to WAF,allow,internet,0.0.0.0/0,dmz,10.10.10.10,HTTPS,tcp,443,true,true,Public web application TLS ingress,1044221,2026-04-28,web-team,2026-01-05
+DMZ-003,WAF to app HTTPS,allow,dmz,10.10.10.10,app,10.30.50.20,HTTPS,tcp,443,true,true,Reverse proxy to application server,812210,2026-04-28,web-team,2026-01-06
+DMZ-004,App to PostgreSQL,allow,app,10.30.50.20,db,10.40.50.15,PostgreSQL,tcp,5432,true,true,Application database connection,610233,2026-04-28,app-team,2026-01-07
+DMZ-005,App to Redis cache,allow,app,10.30.50.20,cache,10.40.60.15,Redis,tcp,6379,true,true,Application cache connection,502112,2026-04-28,app-team,2026-01-07
+DMZ-006,Jumpbox SSH to WAF,allow,mgmt,10.99.10.20,dmz,10.10.10.10,SSH,tcp,22,true,true,Hardened jumpbox SSH to WAF,314,2026-04-27,infra,2026-01-08
+DMZ-007,Jumpbox WinRM to app,allow,mgmt,10.99.10.20,app,10.30.50.20,WinRM,tcp,5986,true,true,Hardened jumpbox WinRM to app server,226,2026-04-27,windows-team,2026-01-08
+DMZ-008,Risky direct SSH shortcut,allow,wan,any,app,10.30.50.20,SSH,tcp,22,true,false,Emergency direct SSH to app server,17,2026-04-20,infra,2026-04-01
+DMZ-009,Partner API HTTPS,allow,internet,203.0.113.0/24,dmz,10.10.10.30,HTTPS,tcp,443,true,true,Partner API ingress from documented range,6221,2026-04-26,api-team,2026-02-01
+DMZ-010,Deny internet to app direct,deny,internet,0.0.0.0/0,app,10.30.50.0/24,any,any,any,true,true,Explicit deny direct internet to application subnet,1189,2026-04-28,security,2026-01-09
+DMZ-011,Health monitor HTTPS,allow,monitor,10.99.30.0/24,dmz,10.10.10.10,HTTPS,tcp,443,true,true,Monitoring healthcheck to WAF,77011,2026-04-28,platform,2026-01-09
+DMZ-012,DMZ DNS resolver,allow,dmz,10.10.10.0/24,infra,10.99.53.10,DNS,udp,53,true,true,DMZ hosts to internal DNS resolver,66421,2026-04-28,network-team,2026-01-09

@@ -1,5 +1,11 @@
 rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
-1,Broad data center allow,allow,inside,any,datacenter,10.0.0.0/8,any,any,any,true,true,Broad legacy interzone policy,90211,2026-04-25,network-team,2022-01-10
-10,Shadowed payroll HTTPS,allow,inside,192.168.1.0/24,datacenter,10.0.1.5,HTTPS,tcp,443,true,true,Specific rule covered by rule 1,42,2026-04-18,payroll,2025-07-01
-11,Shadowed SSH admin,allow,inside,192.168.50.0/24,datacenter,10.0.2.8,SSH,tcp,22,true,false,Admin path covered by broad allow,17,2026-04-10,infra,2025-08-15
-12,Specific deny below broad allow,deny,inside,192.168.77.10,datacenter,10.0.9.9,HTTPS,tcp,443,true,true,Deny may never trigger due to rule 1,3,2026-02-01,security,2025-09-20
+SHAD-001,Broad corp to app allow,allow,trust,10.0.0.0/8,app,172.16.0.0/16,any,any,any,true,true,Legacy east west broad permit,90211,2026-04-25,network-team,2022-01-10
+SHAD-010,Payroll HTTPS allow,allow,trust,10.10.10.0/24,app,172.16.5.10,HTTPS,tcp,443,true,true,Specific payroll path covered by broad allow,42,2026-04-18,payroll,2025-07-01
+SHAD-011,Payroll SSH deny,deny,trust,10.10.10.0/24,app,172.16.5.10,SSH,tcp,22,true,true,Specific deny below broad allow,11,2026-04-18,security,2025-07-02
+SHAD-012,Vendor API allow,allow,trust,10.20.30.0/24,app,172.16.8.15,HTTPS,tcp,443,true,true,Vendor API rule covered by broad allow,96,2026-04-21,api-team,2025-10-05
+SHAD-013,Broad contractor DB deny,deny,vpn,192.168.200.0/24,db,10.80.0.0/16,any,any,any,true,true,Contractor blocked from database zone,602,2026-04-26,security,2025-08-12
+SHAD-014,Narrow contractor MSSQL deny,deny,vpn,192.168.200.55,db,10.80.4.20,MSSQL,tcp,1433,true,true,Redundant deny covered by contractor DB deny,24,2026-04-20,security,2025-08-13
+SHAD-015,Broad partner network block,deny,server,10.55.0.0/16,internet,198.51.100.0/24,any,any,any,true,true,Block retired partner network,744,2026-04-19,network-team,2025-05-01
+SHAD-016,Narrow partner HTTPS deny,deny,server,10.55.9.10,internet,198.51.100.15,HTTPS,tcp,443,true,true,Narrow deny covered by broad partner block,4,2026-04-18,network-team,2025-05-02
+SHAD-017,Jumpbox admin SSH,allow,mgmt,10.99.10.20,server,172.17.10.15,SSH,tcp,22,true,true,Approved jumpbox SSH not covered by app rule,388,2026-04-27,infra,2026-01-11
+SHAD-018,App healthcheck HTTPS,allow,monitor,10.200.1.0/24,app,172.18.1.10,HTTPS,tcp,443,true,true,Monitoring healthcheck path,8842,2026-04-28,platform,2026-01-15

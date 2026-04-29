@@ -1,0 +1,11 @@
+rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
+DB-001,Internet MySQL emergency,allow,wan,0.0.0.0/0,db,10.70.1.10,MySQL,tcp,3306,true,false,Emergency MySQL reporting access,64,2026-04-22,data-team,2026-03-10
+DB-002,Public PostgreSQL access,allow,wan,any,db,10.70.2.10,PostgreSQL,tcp,5432,true,false,Public source PostgreSQL access,41,2026-04-21,data-team,2026-02-14
+DB-003,MSSQL vendor broad,allow,partner,0.0.0.0/0,db,10.70.3.10,MSSQL,tcp,1433,true,true,Vendor MSSQL path using broad source,57,2026-04-18,vendor-access,2026-01-22
+DB-004,Oracle any source,allow,wan,any,db,10.70.4.10,Oracle,tcp,1521,true,true,Oracle listener reachable from any source,29,2026-04-19,dba,2025-12-19
+DB-005,Cloud MySQL broad NAT,allow,cloud,100.64.0.0/10,db,10.70.1.20,MySQL,tcp,3306,true,false,Cloud NAT range to MySQL,128,2026-04-20,cloud-team,2026-01-12
+DB-006,Application PostgreSQL,allow,app,10.30.10.0/24,db,10.70.2.20,PostgreSQL,tcp,5432,true,true,Approved application PostgreSQL access,18022,2026-04-27,app-team,2026-01-15
+DB-007,BI server MSSQL,allow,analytics,10.30.20.15,db,10.70.3.20,MSSQL,tcp,1433,true,true,BI server to MSSQL warehouse approved,9072,2026-04-26,analytics,2026-01-17
+DB-008,DBA jumpbox Oracle,allow,mgmt,10.99.10.20,db,10.70.4.20,Oracle,tcp,1521,true,true,DBA jumpbox to Oracle admin listener,552,2026-04-25,dba,2026-01-18
+DB-009,Database admin web,allow,wan,any,db,10.70.5.10,HTTPS,tcp,8080,true,false,Database appliance admin UI exposed,8,2026-04-15,dba,2025-12-08
+DB-010,Deny public database network,deny,wan,0.0.0.0/0,db,10.70.0.0/16,any,any,any,true,true,Default deny public database network,4112,2026-04-24,security,2025-11-01

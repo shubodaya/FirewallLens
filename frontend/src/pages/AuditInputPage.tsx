@@ -7,9 +7,9 @@ import RuleUpload, { sampleRules } from "../components/RuleUpload";
 
 export default function AuditInputPage() {
   const navigate = useNavigate();
-  const [title, setTitle] = useState("Any-any and stale access");
+  const [title, setTitle] = useState("Risky Any-Any Internet Exposure");
   const [vendor, setVendor] = useState<Vendor>("generic");
-  const [rulesText, setRulesText] = useState(sampleRules["Any-any and stale access"]);
+  const [rulesText, setRulesText] = useState(sampleRules["Risky Any-Any Internet Exposure"]);
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");

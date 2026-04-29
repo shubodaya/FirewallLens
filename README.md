@@ -114,14 +114,18 @@ rule_id,name,action,source_zone,source,destination_zone,destination,service,prot
 1,User web to CRM,allow,user,10.10.20.0/24,app,10.30.10.15,HTTPS,tcp,443,true,true,Approved CHG-1042 owner crm-team review 2026-10-01,43211,2026-04-27,crm-team,2026-01-15
 ```
 
-Sample rule sets live in `backend/app/sample_rules/`:
+Sample rule sets live in `backend/app/sample_rules/` and are also available from the frontend sample selector:
 
-- `risky_any_any.csv`
-- `duplicate_rules.csv`
-- `shadowed_rules.csv`
-- `exposed_admin_services.csv`
-- `hygiene_issues.csv`
-- `clean_baseline.csv`
+| Sample | File | Demonstrates |
+| --- | --- | --- |
+| Risky Any-Any Internet Exposure | `risky_any_any.csv` | Critical any-any permits, broad inbound access from `0.0.0.0/0`, open outbound access, and internet-facing admin/database exposure. |
+| Exposed Administrative Services | `exposed_admin_services.csv` | SSH, RDP, Telnet, WinRM, SMB, and firewall admin ports exposed from broad or public sources, alongside a few approved management paths for contrast. |
+| Duplicate and Conflicting Rules | `duplicate_rules.csv` | Exact duplicate rules and same source/destination/service combinations with both allow and deny actions. |
+| Shadowed Rules Demo | `shadowed_rules.csv` | Earlier broad allow/deny rules that make later narrower rules redundant or unreachable. |
+| Stale and Poorly Documented Rules | `stale_poor_documentation.csv` | Disabled entries, zero-hit rules, old `last_used` dates, vague names, missing descriptions, and missing logging. |
+| Clean Least-Privilege Baseline | `clean_baseline.csv` | Well-scoped source/destination/port rules with logging, descriptions, owners, and recent usage. |
+| Database Exposure Scenario | `database_exposure.csv` | MySQL, PostgreSQL, MSSQL, and Oracle listener exposure from broad sources, with approved app and DBA paths for comparison. |
+| DMZ Web Application Policy | `dmz_web_application_policy.csv` | Realistic DMZ web ingress, WAF-to-app, app-to-database, admin jumpbox paths, and one intentionally risky SSH shortcut. |
 
 ## Risk Detection Rules
 
@@ -150,7 +154,7 @@ Frontend:
 
 ```bash
 cd frontend
-npm test -- --run
+npm test
 npm run build
 ```
 

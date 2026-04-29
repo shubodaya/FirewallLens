@@ -1,0 +1,11 @@
+rule_id,name,action,source_zone,source,destination_zone,destination,service,protocol,port,enabled,logging,description,hit_count,last_used,created_by,created_date
+STALE-001,temp-rule,allow,vpn,10.30.0.0/16,app,10.45.1.20,HTTPS,tcp,443,true,false,Temporary access not reviewed,0,2025-08-15,contractor,2024-06-01
+STALE-002,test,allow,user,10.32.5.0/24,db,10.80.4.20,MSSQL,tcp,1433,true,false,,0,2025-07-30,app-team,2024-09-12
+STALE-003,,allow,user,10.32.6.0/24,app,10.45.2.20,HTTPS,tcp,443,true,false,,0,2025-06-11,unknown,2024-03-10
+STALE-004,Disabled vendor FTP,allow,partner,198.51.100.50,dmz,10.10.40.10,FTP,tcp,21,false,false,Disabled legacy FTP,0,2024-12-10,vendor,2023-05-05
+STALE-005,Retired app DB path,allow,app,10.45.1.20,db,10.80.4.21,PostgreSQL,tcp,5432,true,true,Retired app dependency,0,2025-07-10,app-team,2024-02-01
+STALE-006,temp-rule-2,allow,any,any,server,10.44.7.8,HTTPS,tcp,443,true,false,,3,2026-04-20,helpdesk,2026-01-08
+STALE-007,disabled cleanup deny,deny,user,10.32.7.0/24,server,10.60.8.20,any,any,any,false,true,Rule disabled during cleanup,0,2025-01-02,security,2023-11-20
+STALE-008,old monitoring,allow,monitor,10.99.30.0/24,server,10.60.9.0/24,HTTPS,tcp,443,true,true,Monitoring path pending owner review,0,2025-03-01,unknown,2024-01-19
+STALE-009,test-rdp,allow,vpn,10.250.0.0/16,server,10.60.10.20,RDP,tcp,3389,true,false,Test RDP rule,0,2025-09-15,helpdesk,2024-05-07
+STALE-010,migration-rule,allow,app,10.45.0.0/16,api,10.46.0.0/16,HTTPS,tcp,443,true,false,,0,2025-11-01,app-team,2024-07-04
